@@ -1,0 +1,49 @@
+package checkout
+
+func NewOrder(id, customer string) Order {
+	return Order{
+		ID:       id,
+		Customer: customer,
+		Items:    []Item{},
+		Meta:     map[string]string{},
+	}
+}
+
+func AddItem(o *Order, item Item) {
+	o.Items = append(o.Items, item)
+}
+
+func RemoveItem(o *Order, sku string) bool {
+	for i, item := range o.Items {
+		if item.SKU == sku {
+			o.Items = append(o.Items[:i], o.Items[i+1:]...)
+			return true
+		}
+	}
+
+	return false
+}
+
+func CalcLineTotal(item Item) Money {
+	return item.Price * Money(item.Quantity)
+}
+
+func CalcSubtotal(order Order) Money {
+	var subtotal Money
+
+	for _, item := range order.Items {
+		subtotal += CalcLineTotal(item)
+	}
+
+	return subtotal
+}
+
+func CalcTotalQuantity(order Order) int {
+	totalQuantity := 0
+
+	for _, item := range order.Items {
+		totalQuantity += item.Quantity
+	}
+
+	return totalQuantity
+}

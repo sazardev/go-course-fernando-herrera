@@ -19,6 +19,7 @@ func main() {
 
 func blankSwitch() {
 	a := 3
+	b := 4
 
 	switch {
 	case a == 1:
@@ -27,6 +28,12 @@ func blankSwitch() {
 		fmt.Println("a es 2")
 	case a == 3:
 		fmt.Println("a es 3")
+	case b == 1:
+		fmt.Println("b es 1")
+	case b == 2:
+		fmt.Println("b es 2")
+	case b == 3:
+		fmt.Println("b es 3")
 	default:
 		fmt.Println("a es un numero")
 	}
