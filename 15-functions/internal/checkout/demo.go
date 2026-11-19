@@ -42,7 +42,7 @@ func RunDemo() {
 		{SKU: "02932", Name: "Pizza", Price: 10, Quantity: 1},
 		{SKU: "02933", Name: "Hotdog", Price: 10, Quantity: 1},
 		{SKU: "02934", Name: "Soda", Price: 10, Quantity: 1},
-		{SKU: "02935", Name: "Coca Cola", Price: 10, Quantity: 1},
+		{SKU: "02935", Name: "Coca Cola", Price: 0, Quantity: 1},
 	}
 
 	AddItems(&order, items...)
@@ -50,5 +50,26 @@ func RunDemo() {
 
 	for _, item := range order.Items {
 		PrintKV("Item", item.Name)
+	}
+
+	findItem, ok := FindItem(order, "02931")
+
+	if ok {
+		PrintKV("Item found!: ", findItem.Name)
+	} else {
+		PrintKV("Item", "Not Found")
+	}
+
+	getMeta, extraGetMeta := GetMeta(order, "city")
+	PrintKV("Get Meta", getMeta)
+	PrintKV("Extra Get Meta", strconv.FormatBool(extraGetMeta))
+
+	indexOfItem, found := IndexOfItem(order, "02931")
+	PrintKV("Index of Item", strconv.Itoa(indexOfItem))
+	PrintKV("Found", strconv.FormatBool(found))
+
+	err := ValdiateOrder(order)
+	if err != nil {
+		fmt.Println("Error: ", err)
 	}
 }

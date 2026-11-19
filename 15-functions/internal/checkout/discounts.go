@@ -36,3 +36,13 @@ func FindItem(order Order, sku string) (Item, bool) {
 
 	return Item{}, false
 }
+
+func GetMeta(order Order, key string) (string, bool) {
+	if order.Meta == nil {
+		return "", false
+	}
+
+	value, ok := order.Meta[key]
+
+	return value, ok
+}

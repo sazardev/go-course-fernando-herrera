@@ -51,3 +51,13 @@ func CalcTotalQuantity(order Order) int {
 func AddItems(o *Order, items ...Item) {
 	o.Items = append(o.Items, items...)
 }
+
+func IndexOfItem(order Order, sku string) (int, bool) {
+	for index, item := range order.Items {
+		if item.SKU == sku {
+			return index, true
+		}
+	}
+
+	return -1, false
+}
