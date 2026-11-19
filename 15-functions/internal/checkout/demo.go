@@ -27,4 +27,28 @@ func RunDemo() {
 	fmt.Printf("Quantity: %d\n", quantity)
 
 	PrintDivier()
+
+	TryChangeCustomerByValue(order, "jane dow")
+	PrintKV("Customer", order.Customer)
+
+	ChangeCustomerByPointer(&order, "jane dow")
+	PrintKV("Customer", order.Customer)
+
+	setCity(order, "New York")
+	PrintKV("City", order.Meta["city"])
+
+	items := []Item{
+		{SKU: "02931", Name: "Hamburguer", Price: 10, Quantity: 1},
+		{SKU: "02932", Name: "Pizza", Price: 10, Quantity: 1},
+		{SKU: "02933", Name: "Hotdog", Price: 10, Quantity: 1},
+		{SKU: "02934", Name: "Soda", Price: 10, Quantity: 1},
+		{SKU: "02935", Name: "Coca Cola", Price: 10, Quantity: 1},
+	}
+
+	AddItems(&order, items...)
+	PrintKV("Items", strconv.Itoa(len(order.Items)))
+
+	for _, item := range order.Items {
+		PrintKV("Item", item.Name)
+	}
 }

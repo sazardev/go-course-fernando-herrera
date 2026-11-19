@@ -1,1 +1,38 @@
 package checkout
+
+type Coupon struct {
+	Code string
+	Kind string
+	Val  int
+}
+
+func ApplyCouponCodes(order *Order, codes ...string) {
+	if order.Meta == nil {
+		order.Meta = map[string]string{}
+	}
+
+	order.Meta["coupons"] = joinCoupons(codes)
+}
+
+func joinCoupons(coupons []string) string {
+	if len(coupons) == 0 {
+		return ""
+	}
+
+	out := coupons[0]
+	for i := 1; i < len(coupons); i++ {
+		out += "," + coupons[i]
+	}
+
+	return out
+}
+
+func FindItem(order Order, sku string) (Item, bool) {
+	for _, item := range order.Items {
+		if item.SKU == sku {
+			return item, true
+		}
+	}
+
+	return Item{}, false
+}

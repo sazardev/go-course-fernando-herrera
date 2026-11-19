@@ -47,3 +47,7 @@ func CalcTotalQuantity(order Order) int {
 
 	return totalQuantity
 }
+
+func AddItems(o *Order, items ...Item) {
+	o.Items = append(o.Items, items...)
+}
