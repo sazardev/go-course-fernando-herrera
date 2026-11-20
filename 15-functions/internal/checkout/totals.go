@@ -61,3 +61,14 @@ func IndexOfItem(order Order, sku string) (int, bool) {
 
 	return -1, false
 }
+
+func Compute(order Order) (t Totals, err error) {
+	if err = ValdiateOrder(order); err != nil {
+		return Totals{}, err
+	}
+
+	t.Subtotal = CalcSubtotal(order)
+	t.Total = t.Subtotal - t.Discount + t.Tax + t.Shipping
+
+	return t, nil
+}

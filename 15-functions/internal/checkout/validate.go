@@ -3,6 +3,7 @@ package checkout
 import (
 	"errors"
 	"strconv"
+	"strings"
 )
 
 func TryChangeCustomerByValue(o Order, name string) {
@@ -57,4 +58,35 @@ func ValdiateOrder(order Order) error {
 	}
 
 	return nil
+}
+
+func ValidateCoupon(code string) (Coupon, error) {
+	coupon := strings.TrimSpace(strings.ToUpper(code))
+
+	if coupon == "" {
+		return Coupon{}, errors.New("coupon code is required")
+	}
+
+	switch coupon {
+	case "SAVE10":
+		return Coupon{
+			Code: code,
+			Kind: "PERCENT",
+			Val:  10,
+		}, nil
+	case "SAVE20":
+		return Coupon{
+			Code: code,
+			Kind: "PERCENT",
+			Val:  20,
+		}, nil
+	case "SAVE30":
+		return Coupon{
+			Code: code,
+			Kind: "PERCENT",
+			Val:  30,
+		}, nil
+	default:
+		return Coupon{}, errors.New("coupon code is invalid")
+	}
 }

@@ -72,4 +72,29 @@ func RunDemo() {
 	if err != nil {
 		fmt.Println("Error: ", err)
 	}
+
+	couponValue, couponError := ValidateCoupon("SAVE10")
+	couponUnvalue, couponUnError := ValidateCoupon("SAVE100")
+
+	if couponError != nil {
+		fmt.Println("Error: ", couponError)
+	} else {
+		fmt.Println("Coupon Value: ", couponValue)
+	}
+
+	if couponUnError != nil {
+		fmt.Println("Error: ", couponUnError)
+	} else {
+		fmt.Println("Coupon Unvalue: ", couponUnvalue)
+	}
+
+	PrintDivier()
+
+	computeValue, computeError := Compute(order)
+
+	if computeError != nil {
+		fmt.Println("Error: ", computeError)
+	} else {
+		fmt.Println("Compute Value: ", computeValue)
+	}
 }
