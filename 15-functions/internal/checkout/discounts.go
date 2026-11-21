@@ -1,5 +1,7 @@
 package checkout
 
+type DiscountFunction func(Order) Money
+
 type Coupon struct {
 	Code string
 	Kind string
@@ -45,4 +47,21 @@ func GetMeta(order Order, key string) (string, bool) {
 	value, ok := order.Meta[key]
 
 	return value, ok
+}
+
+func FlatDiscount(amount Money) DiscountFunction {
+	return func(o Order) Money {
+		return amount
+	}
+}
+
+func ThresholdPercentDiscount(min Money, percent int) DiscountFunction {
+	return func(o Order) Money {
+		sub := CalcSubtotal(o)
+		if sub < min {
+			return 0
+		}
+
+		return sub * Money(percent) / 100
+	}
 }

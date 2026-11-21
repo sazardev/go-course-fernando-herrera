@@ -91,10 +91,15 @@ func RunDemo() {
 	PrintDivier()
 
 	computeValue, computeError := Compute(order)
-
 	if computeError != nil {
 		fmt.Println("Error: ", computeError)
 	} else {
 		fmt.Println("Compute Value: ", computeValue)
 	}
+
+	PrintDivier()
+
+	PrintKV("Descuento: ", strconv.Itoa(FlatDiscount(200)(order)))
+	th := ThresholdPercentDiscount(200, 10)
+	PrintKV("Descuento: ", strconv.Itoa(th(order)))
 }

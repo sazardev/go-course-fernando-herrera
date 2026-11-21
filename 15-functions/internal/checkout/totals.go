@@ -63,6 +63,8 @@ func IndexOfItem(order Order, sku string) (int, bool) {
 }
 
 func Compute(order Order) (t Totals, err error) {
+	defer Track("Compute")()
+
 	if err = ValdiateOrder(order); err != nil {
 		return Totals{}, err
 	}
@@ -70,5 +72,5 @@ func Compute(order Order) (t Totals, err error) {
 	t.Subtotal = CalcSubtotal(order)
 	t.Total = t.Subtotal - t.Discount + t.Tax + t.Shipping
 
-	return t, nil
+	return
 }
