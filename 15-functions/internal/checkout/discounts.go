@@ -65,3 +65,15 @@ func ThresholdPercentDiscount(min Money, percent int) DiscountFunction {
 		return sub * Money(percent) / 100
 	}
 }
+
+func MakeSKUDiscount(sku string, discount Money) DiscountFunction {
+	return func(o Order) Money {
+		_, ok := FindItem(o, sku)
+
+		if !ok {
+			return 0
+		}
+
+		return discount
+	}
+}

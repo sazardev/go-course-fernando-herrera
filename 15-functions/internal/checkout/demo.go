@@ -102,4 +102,24 @@ func RunDemo() {
 	PrintKV("Descuento: ", strconv.Itoa(FlatDiscount(200)(order)))
 	th := ThresholdPercentDiscount(200, 10)
 	PrintKV("Descuento: ", strconv.Itoa(th(order)))
+
+	PrintDivier()
+
+	cityDiscount := func(order Order) Money {
+		city, _ := GetMeta(order, "city")
+
+		if city == "New York" {
+			return 200
+		}
+
+		return 0
+	}
+
+	PrintKV("Descuento en la funcion anonima: ", strconv.Itoa(cityDiscount(order)))
+
+	PrintDivier()
+
+	discountKeyboaurd := MakeSKUDiscount("TECH", 500)
+
+	fmt.Println("Descuento en closure: ", discountKeyboaurd(order))
 }
